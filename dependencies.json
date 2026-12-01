@@ -1,0 +1,13 @@
+{
+  "format": "agent-skill-collection-v1",
+  "status": "source-index",
+  "skills": {
+    "audience-aware-communication": {
+      "manifest": "skills/audience-aware-communication/dependencies.json"
+    }
+  },
+  "development": {
+    "python": ">=3.11",
+    "dependencies": "standard-library-only"
+  }
+}
