@@ -5,7 +5,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = ["audience-aware-communication"]
+EXPECTED = ["audience-aware-communication", "journalistic-editing", "people-aware-comms", "communication-review"]
 LINK = re.compile(r"\[[^\]]*\]\(([^\s)]+)\)")
 
 
@@ -43,3 +43,18 @@ class PackageTests(unittest.TestCase):
     def test_source_has_no_discovery_aliases(self):
         for path in (ROOT / "skills").rglob("*"):
             self.assertFalse(path.is_symlink())
+
+    def test_helper_is_optional_and_explicit(self):
+        manifest = json.loads((ROOT / 'skills/people-aware-comms/dependencies.json').read_text())
+        self.assertIn('exact-directory', manifest['features'])
+        self.assertEqual(manifest['network'], [])
+        self.assertEqual(manifest['credentials'], [])
+        for name in EXPECTED:
+            text = (ROOT / 'skills' / name / 'SKILL.md').read_text()
+            self.assertIn('cannot grant authority or relax', text)
+
+    def test_no_private_owner_or_corpus(self):
+        forbidden = re.compile(r'Alex|Lennon|DynamicDevices|Nicolas|Dimitris|Michael|192\.168\.|mempalace-vault|alex-professional-voice', re.I)
+        for path in (ROOT / 'skills').rglob('*'):
+            if path.is_file():
+                self.assertIsNone(forbidden.search(path.read_text()), str(path.relative_to(ROOT)))
