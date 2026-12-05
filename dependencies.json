@@ -4,6 +4,15 @@
   "skills": {
     "audience-aware-communication": {
       "manifest": "skills/audience-aware-communication/dependencies.json"
+    },
+    "journalistic-editing": {
+      "manifest": "skills/journalistic-editing/dependencies.json"
+    },
+    "people-aware-comms": {
+      "manifest": "skills/people-aware-comms/dependencies.json"
+    },
+    "communication-review": {
+      "manifest": "skills/communication-review/dependencies.json"
     }
   },
   "development": {
